@@ -4,7 +4,8 @@
 
 ## Ключевые параметры
 - **Папка проекта**: `d:\Doniyor\Sallary app\sartarosh`
-- **Локальные скиллы**: `.agents/skills/unslop` и `.agents/skills/frontend-design`
+- **Локальные скиллы**: `.agents/skills/unslop`, `.agents/skills/frontend-design` и `.agents/skills/ffmpeg`
+- **Медиа Hero**: `public/videos/studio-reel.mp4` (`1280x720`, H.264 `yuv420p`, `+faststart`, 0 аудиопотоков, `4.90 МБ`) с постером `public/images/hero-atelier.png`
 - **Локаль**: Ташкент, Узбекистан; валюта — Узбекские сумы (`150 000 сум`), телефоны — `+998 XX XXX-XX-XX`.
 - **Стек**: Next.js 16.4.6 (`src/proxy.ts`), React 19.3, Tailwind CSS 4.3.3, Motion + GSAP, Neon PostgreSQL (через `neonctl` CLI + Drizzle ORM), Gemini 3.1 Flash Lite + Groq, Telegram Mini App (`/tg`) + Telegram Bot.
 

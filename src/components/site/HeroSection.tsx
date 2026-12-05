@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, Pause, Phone, Play } from "lucide-react";
 import type { SiteSettings } from "@/types/cms";
 
 interface HeroSectionProps {
@@ -12,11 +11,14 @@ interface HeroSectionProps {
 
 export function HeroSection({ settings }: HeroSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      videoRef.current?.pause();
       return;
     }
 
@@ -42,6 +44,16 @@ export function HeroSection({ settings }: HeroSectionProps) {
 
     return () => ctx.revert();
   }, []);
+
+  function toggleVideoPlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+    } else {
+      video.pause();
+    }
+  }
 
   return (
     <section
@@ -112,19 +124,47 @@ export function HeroSection({ settings }: HeroSectionProps) {
             data-hero-visual
             className="overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface)] p-2"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[var(--surface-raised)] sm:aspect-[5/4]">
-              <Image
-                src="/images/hero-atelier.png"
-                alt="Интерьер мужской парикмахерской SARTAROSH в Ташкенте"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+            <div className="relative aspect-video w-full overflow-hidden rounded-[2px] bg-[#141816]">
+              <video
+                ref={videoRef}
+                src="/videos/studio-reel.mp4"
+                poster="/images/hero-atelier.png"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                aria-label="Видеоролик атмосферы мужской парикмахерской SARTAROSH"
+                className="h-full w-full object-cover"
               />
             </div>
-            <figcaption className="flex items-center justify-between px-2 pb-1 pt-3 text-xs text-[var(--ink-muted)]">
+            <figcaption className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 text-xs text-[var(--ink-muted)]">
               <span>Студия на Тараса Шевченко, {settings.city}</span>
-              <span className="tabular-nums">Оплата в сумах</span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={toggleVideoPlayback}
+                  aria-label={
+                    isPlaying ? "Поставить видео на паузу" : "Запустить видео"
+                  }
+                  className="inline-flex items-center gap-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-raised)]"
+                >
+                  {isPlaying ? (
+                    <>
+                      <Pause className="h-3 w-3" />
+                      <span>Пауза</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-3 w-3" />
+                      <span>Смотреть</span>
+                    </>
+                  )}
+                </button>
+                <span className="tabular-nums">Оплата в сумах</span>
+              </div>
             </figcaption>
           </figure>
         </div>
