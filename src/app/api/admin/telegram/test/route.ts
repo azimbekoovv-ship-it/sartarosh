@@ -19,7 +19,7 @@ export async function POST() {
 
   const result = await sendTelegramBotMessage(
     chatId,
-    "<b>SARTAROSH</b>: тестовое уведомление из админ-панели. Интеграция обратной связи активна."
+    "<b>Morki</b>: тестовое уведомление из админ-панели. Интеграция обратной связи активна."
   );
 
   if (!result.sent) {

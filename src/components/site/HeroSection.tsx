@@ -72,7 +72,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
         preload="metadata"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        aria-label="Фоновое видео мужской парикмахерской SARTAROSH"
+        aria-label="Фоновое видео мужской парикмахерской Morki"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />
 

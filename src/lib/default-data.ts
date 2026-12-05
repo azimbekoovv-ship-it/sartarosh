@@ -9,7 +9,7 @@ import type {
 import { normalizeQuestion } from "@/lib/format";
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  brandName: "SARTAROSH",
+  brandName: "Morki",
   city: "Ташкент",
   heroTitle: "Точная мужская стрижка в центре Ташкента",
   heroSubtitle:
@@ -19,7 +19,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   address: "ул. Тараса Шевченко, 24, Ташкент",
   phone: "+998 71 200-45-90",
   workingHours: "Ежедневно, 10:00 — 22:00",
-  telegramHandle: "@sartarosh_tashkent_bot",
+  telegramHandle: "@morki_tashkent_bot",
   paymentMethods: ["Uzcard", "Humo", "Payme", "Click", "Наличные"],
   standards: [
     {
@@ -195,7 +195,7 @@ export const DEFAULT_QA_ENTRIES: QaEntry[] = [
   makeQa(
     1,
     "Сколько стоит мужская стрижка?",
-    "Классическая мужская стрижка в SARTAROSH стоит 150 000 сум (45 минут), стрижка с фейдом — 170 000 сум, а комплекс «Стрижка + Борода» — 220 000 сум. Мытье головы и укладка уже включены.",
+    "Классическая мужская стрижка в Morki стоит 150 000 сум (45 минут), стрижка с фейдом — 170 000 сум, а комплекс «Стрижка + Борода» — 220 000 сум. Мытье головы и укладка уже включены.",
     "сколько стоит стрижка цена прайс сумы мужская",
     "admin",
     14
@@ -211,7 +211,7 @@ export const DEFAULT_QA_ENTRIES: QaEntry[] = [
   makeQa(
     3,
     "Как записаться на стрижку?",
-    "Оставьте заявку в форме записи на сайте или в нашем Telegram Mini App (@sartarosh_tashkent_bot). Также можно позвонить по номеру +998 71 200-45-90.",
+    "Оставьте заявку в форме записи на сайте или в нашем Telegram Mini App (@morki_tashkent_bot). Также можно позвонить по номеру +998 71 200-45-90.",
     "запись записаться бронь время слот",
     "admin",
     9

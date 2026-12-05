@@ -36,7 +36,7 @@ export function AiAssistantWidget({
     {
       id: "welcome",
       role: "assistant",
-      text: "Здравствуйте. Подскажу цены в сумах, график мастеров и условия записи в SARTAROSH.",
+      text: "Здравствуйте. Подскажу цены в сумах, график мастеров и условия записи в Morki.",
       badge: "Консьерж",
     },
   ]);
@@ -138,7 +138,7 @@ export function AiAssistantWidget({
         {open && (
           <motion.section
             role="dialog"
-            aria-label="Ассистент SARTAROSH"
+            aria-label="Ассистент Morki"
             initial={{ opacity: 0, y: 14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -147,7 +147,7 @@ export function AiAssistantWidget({
           >
             <div className="flex items-center justify-between border-b border-white/10 bg-[#070d18] px-4 py-3.5 text-[#f1f5f9]">
               <div>
-                <h2 className="text-sm font-semibold">Консьерж SARTAROSH</h2>
+                <h2 className="text-sm font-semibold">Консьерж Morki</h2>
                 <p className="text-xs text-[#9aa8c2]">
                   Отвечает по базе студии и AI
                 </p>

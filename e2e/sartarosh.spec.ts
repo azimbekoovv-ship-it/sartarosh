@@ -20,6 +20,8 @@ test.describe.serial("SARTAROSH Barber House E2E", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
 
+    await expect(page.locator("header").getByText("Morki")).toBeVisible();
+
     await expect(
       page.getByRole("heading", {
         level: 1,
@@ -83,7 +85,7 @@ test.describe.serial("SARTAROSH Barber House E2E", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Открыть AI-консьержа" }).click();
-    const dialog = page.getByRole("dialog", { name: "Ассистент SARTAROSH" });
+    const dialog = page.getByRole("dialog", { name: "Ассистент Morki" });
     await expect(dialog).toBeVisible();
 
     // 1. Existing admin Q&A hit
@@ -206,7 +208,7 @@ test.describe.serial("SARTAROSH Barber House E2E", () => {
 
     await page
       .locator("#settings-hero-title")
-      .fill("SARTAROSH — Премиум стрижка Ташкент");
+      .fill("Morki — Премиум стрижка Ташкент");
     await page.getByRole("button", { name: "Сохранить изменения" }).click();
     await expect(page.getByText("Контент сайта обновлён в БД.")).toBeVisible();
 
@@ -214,7 +216,7 @@ test.describe.serial("SARTAROSH Barber House E2E", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "SARTAROSH — Премиум стрижка Ташкент",
+        name: "Morki — Премиум стрижка Ташкент",
       })
     ).toBeVisible();
   });

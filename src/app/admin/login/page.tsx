@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
           <div className="flex items-center gap-2.5">
             <BrandMark className="h-5 w-5 text-[var(--accent)]" />
             <span className="font-display text-sm font-semibold text-[var(--ink)]">
-              SARTAROSH
+              Morki
             </span>
           </div>
           <Link

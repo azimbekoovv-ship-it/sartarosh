@@ -65,7 +65,7 @@ export function TelegramMiniApp({ initialData }: TelegramMiniAppProps) {
     {
       id: "tg-welcome",
       role: "assistant",
-      text: "Задайте вопрос о прайсе в сумах, мастерах или записи в SARTAROSH.",
+      text: "Задайте вопрос о прайсе в сумах, мастерах или записи в Morki.",
       badge: "Консьерж",
     },
   ]);

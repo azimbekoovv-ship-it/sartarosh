@@ -468,7 +468,7 @@ export function AdminDashboard({
             <BrandMark className="h-5 w-5 text-[var(--accent-text)]" />
             <div>
               <span className="font-display text-sm font-semibold text-[var(--ink)]">
-                SARTAROSH Admin
+                Morki Admin
               </span>
               <span className="ml-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
                 {modeLabel}

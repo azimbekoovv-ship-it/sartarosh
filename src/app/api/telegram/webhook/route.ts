@@ -75,7 +75,7 @@ export async function POST(request: Request) {
       ].join("\n");
       replyMarkup = {
         inline_keyboard: [
-          [{ text: "Открыть SARTAROSH Mini App", web_app: { url: miniAppUrl } }],
+          [{ text: "Открыть Morki Mini App", web_app: { url: miniAppUrl } }],
         ],
       };
     }

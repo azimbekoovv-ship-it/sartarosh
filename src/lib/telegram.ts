@@ -106,7 +106,7 @@ export async function sendTelegramFeedbackNotification(
   const sourceLabel =
     payload.source === "telegram_mini_app" ? "Telegram Mini App" : "Сайт";
   const lines = [
-    `<b>SARTAROSH — новая заявка #${payload.id}</b>`,
+    `<b>Morki — новая заявка #${payload.id}</b>`,
     `Источник: ${escapeHtml(sourceLabel)}`,
     `Гость: ${escapeHtml(payload.clientName)}`,
     `Телефон: ${escapeHtml(payload.phone)}`,
