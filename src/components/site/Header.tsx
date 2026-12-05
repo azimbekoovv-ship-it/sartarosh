@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BrandMark } from "@/components/site/BrandMark";
+import { GradientMenu } from "@/components/ui/gradient-menu";
 
 interface HeaderProps {
   brandName: string;
@@ -23,7 +24,7 @@ export function Header({ brandName, phone }: HeaderProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 overflow-visible border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
@@ -37,17 +38,9 @@ export function Header({ brandName, phone }: HeaderProps) {
 
         <nav
           aria-label="Основная навигация"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center md:flex"
         >
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
-            >
-              {item.label}
-            </Link>
-          ))}
+          <GradientMenu />
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">

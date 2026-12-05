@@ -40,6 +40,15 @@ test.describe.serial("SARTAROSH Barber House E2E", () => {
     await expect(page.getByText(/150\s+000\s+сум/).first()).toBeVisible();
     await expect(page.getByText("+998 71 200-45-90").first()).toBeVisible();
 
+    // GradientMenu pill expands cleanly on hover
+    const navServicesLink = page.locator('header nav a[href="#services"]');
+    await expect(navServicesLink).toBeVisible();
+    const boxBefore = await navServicesLink.boundingBox();
+    await navServicesLink.hover();
+    await page.waitForTimeout(550);
+    const boxAfter = await navServicesLink.boundingBox();
+    expect(boxBefore && boxAfter && boxAfter.width > boxBefore.width).toBeTruthy();
+
     // Service category filter
     await page.getByRole("tab", { name: "Борода и бритьё" }).click();
     await expect(
