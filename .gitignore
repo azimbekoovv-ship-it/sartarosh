@@ -34,6 +34,12 @@ yarn-error.log*
 .env.*
 !.env.example
 
+# local databases and neon cli
+.neon/
+.local-pgdata/
+.e2e-pgdata/
+e2e-screenshots/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

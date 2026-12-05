@@ -1,7 +1,10 @@
 import React from "react";
 import { BarbershopClientPage } from "@/components/site/BarbershopClientPage";
-import { DEFAULT_SITE_BUNDLE } from "@/lib/default-data";
+import { getPublicSiteData } from "@/db/queries";
 
-export default function HomePage() {
-  return <BarbershopClientPage initialData={DEFAULT_SITE_BUNDLE} />;
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const initialData = await getPublicSiteData();
+  return <BarbershopClientPage initialData={initialData} />;
 }

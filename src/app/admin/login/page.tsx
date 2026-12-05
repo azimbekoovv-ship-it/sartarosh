@@ -11,15 +11,37 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState("admin@sartarosh.uz");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     if (!email.trim() || !password.trim()) {
       setError("Введите email и пароль администратора.");
       return;
     }
-    router.push("/admin");
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setError(data.error || "Неверный логин или пароль.");
+        return;
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setError("Ошибка сети при входе.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -93,9 +115,21 @@ export default function AdminLoginPage() {
 
           <button
             type="submit"
-            className="inline-flex h-11 w-full items-center justify-center rounded-sm bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+            disabled={submitting}
+            className="inline-flex h-11 w-full items-center justify-center rounded-sm bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
           >
-            Войти в админ-панель
+            {submitting ? "Выполняется вход..." : "Войти в админ-панель"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setEmail("admin@sartarosh.uz");
+              setPassword("sartarosh-admin-2026");
+            }}
+            className="inline-flex h-9 w-full items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+          >
+            Заполнить демо-доступ (admin@sartarosh.uz)
           </button>
         </form>
       </div>

@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
@@ -14,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandMark } from "@/components/site/BrandMark";
-import { formatUZS, formatUzPhone, normalizeQuestion } from "@/lib/format";
+import { formatUZS, formatUzPhone } from "@/lib/format";
 import type {
   BarberItem,
   MessageStatus,
@@ -30,8 +31,7 @@ type AdminTab = "content" | "qa" | "messages" | "telegram";
 
 interface AdminDashboardProps {
   initialData: SiteBundle;
-  mode?: "preview" | "live";
-  onLogout?: () => Promise<void> | void;
+  mode?: "neon" | "pglite" | "preview";
 }
 
 const STATUS_LABELS: Record<MessageStatus, string> = {
@@ -49,11 +49,12 @@ const CATEGORY_LABELS: Record<ServiceCategory, string> = {
 
 export function AdminDashboard({
   initialData,
-  mode = "preview",
-  onLogout,
+  mode = "neon",
 }: AdminDashboardProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("content");
   const [notice, setNotice] = useState<string>("");
+  const [errorMsg, setErrorMsg] = useState<string>("");
 
   const [settings, setSettings] = useState<SiteSettings>(initialData.settings);
   const [services, setServices] = useState<ServiceItem[]>(initialData.services);
@@ -61,7 +62,6 @@ export function AdminDashboard({
   const [qaEntries, setQaEntries] = useState<QaEntry[]>(initialData.qaEntries);
   const [messages, setMessages] = useState<UserMessage[]>(initialData.messages);
 
-  // Add service form
   const [newServiceTitle, setNewServiceTitle] = useState("");
   const [newServiceCategory, setNewServiceCategory] =
     useState<ServiceCategory>("haircuts");
@@ -73,7 +73,6 @@ export function AdminDashboard({
     null
   );
 
-  // Q&A filters and add/edit
   const [qaFilter, setQaFilter] = useState<"all" | "admin" | "ai">("all");
   const [qaSearch, setQaSearch] = useState("");
   const [newQaQuestion, setNewQaQuestion] = useState("");
@@ -82,75 +81,158 @@ export function AdminDashboard({
   const [editingQaId, setEditingQaId] = useState<number | null>(null);
   const [editQaDraft, setEditQaDraft] = useState<QaEntry | null>(null);
 
-  // Messages edit state
   const [editingMsgId, setEditingMsgId] = useState<number | null>(null);
   const [editMsgDraft, setEditMsgDraft] = useState<UserMessage | null>(null);
   const [msgFilter, setMsgFilter] = useState<"all" | MessageStatus>("all");
 
-  // Telegram & AI state
   const [aiProvider, setAiProvider] = useState<"gemini" | "groq">("gemini");
   const [telegramTestResult, setTelegramTestResult] = useState<string>("");
 
   function flashNotice(text: string) {
+    setErrorMsg("");
     setNotice(text);
     setTimeout(() => {
       setNotice((prev) => (prev === text ? "" : prev));
     }, 3500);
   }
 
-  function handleSaveSettings(e: React.FormEvent) {
-    e.preventDefault();
-    flashNotice("Контент сайта обновлён.");
+  function flashError(text: string) {
+    setNotice("");
+    setErrorMsg(text);
   }
 
-  function handleAddService(e: React.FormEvent) {
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/admin/login");
+    router.refresh();
+  }
+
+  async function handleSaveSettings(e: React.FormEvent) {
+    e.preventDefault();
+    const res = await fetch("/api/admin/settings", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(settings),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      settings?: SiteSettings;
+      error?: string;
+    };
+    if (!res.ok || !data.settings) {
+      flashError(data.error || "Ошибка сохранения настроек.");
+      return;
+    }
+    setSettings(data.settings);
+    flashNotice("Контент сайта обновлён в БД.");
+  }
+
+  async function handleAddService(e: React.FormEvent) {
     e.preventDefault();
     if (!newServiceTitle.trim()) return;
     const price = Math.max(0, Number.parseInt(newServicePrice, 10) || 0);
     const duration = Math.max(10, Number.parseInt(newServiceDuration, 10) || 30);
-    const nextId = Math.max(0, ...services.map((s) => s.id)) + 1;
 
-    setServices((prev) => [
-      ...prev,
-      {
-        id: nextId,
+    const res = await fetch("/api/admin/services", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         title: newServiceTitle.trim(),
         category: newServiceCategory,
         description:
           newServiceDesc.trim() || "Профессиональный уход и укладка студии.",
         priceUzs: price,
         durationMin: duration,
-        sortOrder: prev.length + 1,
+        sortOrder: services.length + 1,
         isActive: true,
-      },
-    ]);
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      service?: ServiceItem;
+      error?: string;
+    };
+    if (!res.ok || !data.service) {
+      flashError(data.error || "Не удалось добавить услугу.");
+      return;
+    }
+    setServices((prev) => [...prev, data.service!]);
     setNewServiceTitle("");
     setNewServiceDesc("");
     flashNotice(`Услуга добавлена (${formatUZS(price)}).`);
   }
 
-  function handleSaveServiceEdit() {
+  async function handleSaveServiceEdit() {
     if (!editServiceDraft) return;
+    const res = await fetch(`/api/admin/services/${editServiceDraft.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: editServiceDraft.title,
+        category: editServiceDraft.category,
+        description: editServiceDraft.description,
+        priceUzs: editServiceDraft.priceUzs,
+        durationMin: editServiceDraft.durationMin,
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      service?: ServiceItem;
+      error?: string;
+    };
+    if (!res.ok || !data.service) {
+      flashError(data.error || "Не удалось обновить услугу.");
+      return;
+    }
     setServices((prev) =>
-      prev.map((s) => (s.id === editServiceDraft.id ? editServiceDraft : s))
+      prev.map((s) => (s.id === data.service!.id ? data.service! : s))
     );
     setEditingServiceId(null);
     setEditServiceDraft(null);
     flashNotice("Услуга сохранена.");
   }
 
-  function handleDeleteService(id: number) {
+  async function handleDeleteService(id: number) {
+    const res = await fetch(`/api/admin/services/${id}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      flashError("Не удалось удалить услугу.");
+      return;
+    }
     setServices((prev) => prev.filter((s) => s.id !== id));
     flashNotice("Услуга удалена.");
   }
 
-  function handleUpdateBarber(
+  function handleUpdateBarberLocal(
     id: number,
     patch: Partial<Pick<BarberItem, "name" | "role" | "specialty" | "isActive">>
   ) {
     setBarbers((prev) =>
       prev.map((b) => (b.id === id ? { ...b, ...patch } : b))
     );
+  }
+
+  async function handleSaveBarber(barber: BarberItem) {
+    const res = await fetch(`/api/admin/barbers/${barber.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: barber.name,
+        role: barber.role,
+        specialty: barber.specialty,
+        isActive: barber.isActive,
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      barber?: BarberItem;
+      error?: string;
+    };
+    if (!res.ok || !data.barber) {
+      flashError(data.error || "Не удалось сохранить мастера.");
+      return;
+    }
+    setBarbers((prev) =>
+      prev.map((b) => (b.id === data.barber!.id ? data.barber! : b))
+    );
+    flashNotice(`Данные мастера ${data.barber.name} сохранены.`);
   }
 
   const filteredQa = useMemo(() => {
@@ -166,50 +248,91 @@ export function AdminDashboard({
     });
   }, [qaEntries, qaFilter, qaSearch]);
 
-  function handleAddQa(e: React.FormEvent) {
+  async function handleAddQa(e: React.FormEvent) {
     e.preventDefault();
     if (!newQaQuestion.trim() || !newQaAnswer.trim()) return;
-    const nextId = Math.max(0, ...qaEntries.map((q) => q.id)) + 1;
-    setQaEntries((prev) => [
-      {
-        id: nextId,
+
+    const res = await fetch("/api/admin/qa", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         question: newQaQuestion.trim(),
-        normalizedQuestion: normalizeQuestion(newQaQuestion),
         answer: newQaAnswer.trim(),
-        keywords:
-          newQaKeywords.trim() || normalizeQuestion(newQaQuestion.trim()),
-        source: "admin",
-        isApproved: true,
-        isActive: true,
-        hitCount: 0,
-        createdAt: new Date().toISOString(),
-      },
-      ...prev,
-    ]);
+        keywords: newQaKeywords.trim(),
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      qa?: QaEntry;
+      error?: string;
+    };
+    if (!res.ok || !data.qa) {
+      flashError(data.error || "Не удалось добавить вопрос.");
+      return;
+    }
+
+    setQaEntries((prev) => [data.qa!, ...prev]);
     setNewQaQuestion("");
     setNewQaAnswer("");
     setNewQaKeywords("");
     flashNotice("Вопрос добавлен в базу знаний AI.");
   }
 
-  function handleSaveQaEdit() {
+  async function handleSaveQaEdit() {
     if (!editQaDraft) return;
+    const res = await fetch(`/api/admin/qa/${editQaDraft.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question: editQaDraft.question,
+        answer: editQaDraft.answer,
+        keywords: editQaDraft.keywords,
+        isApproved: editQaDraft.isApproved,
+        isActive: editQaDraft.isActive,
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      qa?: QaEntry;
+      error?: string;
+    };
+    if (!res.ok || !data.qa) {
+      flashError(data.error || "Не удалось обновить запись Q&A.");
+      return;
+    }
+
     setQaEntries((prev) =>
-      prev.map((q) =>
-        q.id === editQaDraft.id
-          ? {
-              ...editQaDraft,
-              normalizedQuestion: normalizeQuestion(editQaDraft.question),
-            }
-          : q
-      )
+      prev.map((q) => (q.id === data.qa!.id ? data.qa! : q))
     );
     setEditingQaId(null);
     setEditQaDraft(null);
     flashNotice("Запись Q&A обновлена.");
   }
 
-  function handleDeleteQa(id: number) {
+  async function handleApproveQa(id: number) {
+    const res = await fetch(`/api/admin/qa/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ isApproved: true, isActive: true }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      qa?: QaEntry;
+      error?: string;
+    };
+    if (!res.ok || !data.qa) {
+      flashError(data.error || "Не удалось подтвердить ответ AI.");
+      return;
+    }
+    setQaEntries((prev) =>
+      prev.map((q) => (q.id === data.qa!.id ? data.qa! : q))
+    );
+    flashNotice("Ответ AI одобрен.");
+  }
+
+  async function handleDeleteQa(id: number) {
+    const res = await fetch(`/api/admin/qa/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      flashError("Не удалось удалить запись Q&A.");
+      return;
+    }
     setQaEntries((prev) => prev.filter((q) => q.id !== id));
     flashNotice("Запись Q&A удалена.");
   }
@@ -219,28 +342,68 @@ export function AdminDashboard({
     return messages.filter((m) => m.status === msgFilter);
   }, [messages, msgFilter]);
 
-  function handleSaveMessageEdit() {
+  async function handleSaveMessageEdit() {
     if (!editMsgDraft) return;
+    const res = await fetch(`/api/admin/messages/${editMsgDraft.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        clientName: editMsgDraft.clientName,
+        phone: editMsgDraft.phone,
+        message: editMsgDraft.message,
+        status: editMsgDraft.status,
+        adminNote: editMsgDraft.adminNote,
+      }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      message?: UserMessage;
+      error?: string;
+    };
+    if (!res.ok || !data.message) {
+      flashError(data.error || "Не удалось обновить сообщение.");
+      return;
+    }
+
     setMessages((prev) =>
-      prev.map((m) => (m.id === editMsgDraft.id ? editMsgDraft : m))
+      prev.map((m) => (m.id === data.message!.id ? data.message! : m))
     );
     setEditingMsgId(null);
     setEditMsgDraft(null);
-    flashNotice("Сообщение пользователя отредактировано.");
+    flashNotice("Сообщение пользователя отредактировано в БД.");
   }
 
-  function handleDeleteMessage(id: number) {
+  async function handleDeleteMessage(id: number) {
+    const res = await fetch(`/api/admin/messages/${id}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      flashError("Не удалось удалить сообщение.");
+      return;
+    }
     setMessages((prev) => prev.filter((m) => m.id !== id));
     if (editingMsgId === id) {
       setEditingMsgId(null);
       setEditMsgDraft(null);
     }
-    flashNotice("Сообщение удалено.");
+    flashNotice("Сообщение удалено из БД.");
   }
 
-  function handleChangeMessageStatus(id: number, status: MessageStatus) {
+  async function handleChangeMessageStatus(id: number, status: MessageStatus) {
+    const res = await fetch(`/api/admin/messages/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      message?: UserMessage;
+      error?: string;
+    };
+    if (!res.ok || !data.message) {
+      flashError(data.error || "Не удалось обновить статус.");
+      return;
+    }
     setMessages((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, status } : m))
+      prev.map((m) => (m.id === data.message!.id ? data.message! : m))
     );
     flashNotice(`Статус обновлён: ${STATUS_LABELS[status]}.`);
   }
@@ -251,6 +414,13 @@ export function AdminDashboard({
     { id: "messages", label: "Сообщения и заявки", count: messages.length },
     { id: "telegram", label: "Telegram и AI" },
   ];
+
+  const modeLabel =
+    mode === "neon"
+      ? "Neon PostgreSQL"
+      : mode === "pglite"
+        ? "PostgreSQL (Локальная БД)"
+        : "Предпросмотр";
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
@@ -263,7 +433,7 @@ export function AdminDashboard({
                 SARTAROSH Admin
               </span>
               <span className="ml-2.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                {mode === "preview" ? "Визуальный режим" : "Neon DB"}
+                {modeLabel}
               </span>
             </div>
           </div>
@@ -276,15 +446,13 @@ export function AdminDashboard({
               <ArrowLeft className="h-3.5 w-3.5" />
               На сайт
             </Link>
-            {onLogout && (
-              <button
-                type="button"
-                onClick={onLogout}
-                className="inline-flex h-9 items-center rounded-sm border border-[var(--border)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
-              >
-                Выйти
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex h-9 items-center rounded-sm border border-[var(--border)] px-3 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            >
+              Выйти
+            </button>
           </div>
         </div>
       </header>
@@ -308,6 +476,15 @@ export function AdminDashboard({
             >
               <Check className="h-3.5 w-3.5" />
               {notice}
+            </div>
+          )}
+
+          {errorMsg && (
+            <div
+              role="alert"
+              className="inline-flex items-center gap-2 rounded-sm border border-red-700/30 bg-red-700/10 px-3.5 py-2 text-xs font-semibold text-red-800"
+            >
+              {errorMsg}
             </div>
           )}
         </div>
@@ -371,10 +548,14 @@ export function AdminDashboard({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[var(--ink)]">
+                  <label
+                    htmlFor="settings-hero-title"
+                    className="block text-xs font-semibold text-[var(--ink)]"
+                  >
                     Главный заголовок (Hero H1)
                   </label>
                   <input
+                    id="settings-hero-title"
                     type="text"
                     value={settings.heroTitle}
                     onChange={(e) =>
@@ -384,10 +565,14 @@ export function AdminDashboard({
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[var(--ink)]">
+                  <label
+                    htmlFor="settings-hero-subtitle"
+                    className="block text-xs font-semibold text-[var(--ink)]"
+                  >
                     Подзаголовок
                   </label>
                   <textarea
+                    id="settings-hero-subtitle"
                     rows={2}
                     value={settings.heroSubtitle}
                     onChange={(e) =>
@@ -644,7 +829,9 @@ export function AdminDashboard({
                       type="text"
                       value={barber.name}
                       onChange={(e) =>
-                        handleUpdateBarber(barber.id, { name: e.target.value })
+                        handleUpdateBarberLocal(barber.id, {
+                          name: e.target.value,
+                        })
                       }
                       className="h-9 w-full rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-sm font-semibold"
                     />
@@ -652,7 +839,9 @@ export function AdminDashboard({
                       type="text"
                       value={barber.role}
                       onChange={(e) =>
-                        handleUpdateBarber(barber.id, { role: e.target.value })
+                        handleUpdateBarberLocal(barber.id, {
+                          role: e.target.value,
+                        })
                       }
                       className="h-9 w-full rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs"
                     />
@@ -660,12 +849,19 @@ export function AdminDashboard({
                       rows={2}
                       value={barber.specialty}
                       onChange={(e) =>
-                        handleUpdateBarber(barber.id, {
+                        handleUpdateBarberLocal(barber.id, {
                           specialty: e.target.value,
                         })
                       }
                       className="w-full rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] p-2.5 text-xs"
                     />
+                    <button
+                      type="button"
+                      onClick={() => handleSaveBarber(barber)}
+                      className="inline-flex h-8 items-center rounded-sm bg-[var(--accent)] px-3 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+                    >
+                      Сохранить мастера
+                    </button>
                   </div>
                 ))}
               </div>
@@ -825,6 +1021,11 @@ export function AdminDashboard({
                                   ? "Админ-база"
                                   : "Автозапись AI"}
                               </span>
+                              {entry.source === "ai" && (
+                                <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+                                  {entry.isApproved ? "Одобрено" : "Ожидает проверки"}
+                                </span>
+                              )}
                               <span className="tabular-nums text-[11px] text-[var(--ink-muted)]">
                                 Использований: {entry.hitCount}
                               </span>
@@ -837,7 +1038,17 @@ export function AdminDashboard({
                             </p>
                           </div>
 
-                          <div className="flex shrink-0 items-center gap-2">
+                          <div className="flex shrink-0 flex-wrap items-center gap-2">
+                            {entry.source === "ai" && !entry.isApproved && (
+                              <button
+                                type="button"
+                                onClick={() => handleApproveQa(entry.id)}
+                                className="inline-flex h-8 items-center gap-1 rounded-sm bg-[var(--accent)] px-2.5 text-xs font-semibold text-white"
+                              >
+                                <Check className="h-3.5 w-3.5" />
+                                Одобрить
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => {

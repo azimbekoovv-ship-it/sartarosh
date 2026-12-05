@@ -40,6 +40,25 @@ export function BarbershopClientPage({ initialData }: BarbershopClientPageProps)
     scrollToBooking();
   }
 
+  async function handleSubmitBooking(payload: {
+    clientName: string;
+    phone: string;
+    serviceTitle: string;
+    barberName: string;
+    preferredDate: string;
+    message: string;
+  }) {
+    const res = await fetch("/api/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...payload, source: "web" }),
+    });
+    if (!res.ok) {
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(data.error || "Failed to send booking");
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <Header
@@ -66,6 +85,7 @@ export function BarbershopClientPage({ initialData }: BarbershopClientPageProps)
           selectedBarber={selectedBarber}
           onServiceChange={setSelectedService}
           onBarberChange={setSelectedBarber}
+          onSubmitted={handleSubmitBooking}
         />
       </main>
 

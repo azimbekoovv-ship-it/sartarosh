@@ -11,13 +11,13 @@
 
 ## Статус этапов
 - **Этап 1 (Инициализация, скиллы, документация, GitHub)**: выполнен (коммит `76df98f`).
-- **Этап 2 (Визуальная часть: сайт, AI-виджет UI, админка UI)**: выполнен (`tsc --noEmit`, `eslint`, `next build` — exit 0; `@tailwindcss/turbopack` и `tailwindcss` зафиксированы на `4.3.3` для совместимости с Node `v22.11.0`).
-- **Этап 3 (Neon PostgreSQL через CLI, Drizzle, Auth, CRUD API)**: следующий шаг.
-- **Этап 4 (AI-ассистент: БД админки -> агент -> автозапись в Neon)**: ожидает.
+- **Этап 2 (Визуальная часть: сайт, AI-виджет UI, админка UI + Hero видео)**: выполнен (коммиты `58a1e9f`, `5747e56`).
+- **Этап 3 (Neon PostgreSQL через CLI, Drizzle, Auth, CRUD API)**: выполнен (`snowy-feather-15917525`, 6 таблиц, `src/proxy.ts`, CRUD админки).
+- **Этап 4 (AI-ассистент: БД админки -> агент -> автозапись в Neon)**: следующий шаг.
 - **Этап 5 (Telegram Mini App и Bot интеграция)**: ожидает.
 - **Этап 6 (Playwright E2E, линтеры, сборка, релиз)**: ожидает.
 
 ## Подключения и ссылки (заполняется по мере выполнения)
 - **GitHub Remote**: `https://github.com/azimbekoovv-ship-it/sartarosh.git` (аккаунт `azimbekoovv-ship-it`, изолировано от `Salary.git`)
-- **Neon Project / Database**: *(будет создан через `neonctl` на Этапе 3)*
+- **Neon Project / Database**: `snowy-feather-15917525` (`aws-eu-central-1`, branch `br-dawn-frog-bg34nrij`, создан через `npx neonctl claim create`, 6 таблиц запушены и засеяны; временный проект без привязки к аккаунту до `2026-12-08`, для сохранения выполните `npx neonctl claim` в проекте)
 - **Необходимые секреты для этапов 3–5 (`.env.local`)**: `DATABASE_URL`, `AUTH_SECRET`, `GEMINI_API_KEY` / `GROQ_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID`.
