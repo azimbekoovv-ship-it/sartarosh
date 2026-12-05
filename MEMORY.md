@@ -9,9 +9,9 @@
 - **Стек**: Next.js 16.4.6 (`src/proxy.ts`), React 19.3, Tailwind CSS 4.3.3, Motion + GSAP, Neon PostgreSQL (через `neonctl` CLI + Drizzle ORM), Gemini 3.1 Flash Lite + Groq, Telegram Mini App (`/tg`) + Telegram Bot.
 
 ## Статус этапов
-- **Этап 1 (Инициализация, скиллы, документация, GitHub)**: выполнен.
-- **Этап 2 (Визуальная часть: сайт, AI-виджет UI, админка UI)**: в работе.
-- **Этап 3 (Neon PostgreSQL через CLI, Drizzle, Auth, CRUD API)**: ожидает.
+- **Этап 1 (Инициализация, скиллы, документация, GitHub)**: выполнен (коммит `76df98f`).
+- **Этап 2 (Визуальная часть: сайт, AI-виджет UI, админка UI)**: выполнен (`tsc --noEmit`, `eslint`, `next build` — exit 0; `@tailwindcss/turbopack` и `tailwindcss` зафиксированы на `4.3.3` для совместимости с Node `v22.11.0`).
+- **Этап 3 (Neon PostgreSQL через CLI, Drizzle, Auth, CRUD API)**: следующий шаг.
 - **Этап 4 (AI-ассистент: БД админки -> агент -> автозапись в Neon)**: ожидает.
 - **Этап 5 (Telegram Mini App и Bot интеграция)**: ожидает.
 - **Этап 6 (Playwright E2E, линтеры, сборка, релиз)**: ожидает.

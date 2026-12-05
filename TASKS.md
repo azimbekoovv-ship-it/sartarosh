@@ -13,14 +13,14 @@
 
 ---
 
-### [ ] Этап 2: Визуальная часть (Анимированный сайт, AI-виджет UI, Админ-панель UI)
-- [ ] **2.1** Сгенерировать 4 фирменные фотографии студии и мастеров в `public/images/` (`hero-atelier.png`, `barber-timur.png`, `barber-azamat.png`, `barber-farrukh.png`).
-- [ ] **2.2** Настроить глобальные стили (`globals.css`), токены палитры (Honed Limestone `#F2F3EE` + Forest Obsidian `#141816` + Tashkent Jade `#17594A`) и шрифты (`Unbounded` + `Manrope` с кириллицей) в `layout.tsx`.
-- [ ] **2.3** Реализовать типизацию (`src/types/cms.ts`), форматтеры Узбекских сумов (`150 000 сум`) и телефонов (`+998 XX XXX-XX-XX`) в `src/lib/format.ts`, а также реалистичные ташкентские данные в `src/lib/default-data.ts`.
-- [ ] **2.4** Сверстать и анимировать (`Motion` + `GSAP`) публичный сайт студии: `Header`, `HeroSection`, `PhilosophyStrip`, `ServicesLedger` (с фильтрами `layoutId`), `BarbersShowcase`, `BookingFeedbackSection` (с маской `+998`), `Footer`.
-- [ ] **2.5** Реализовать зафиксированный снизу справа виджет AI-ассистента (`AiAssistantWidget.tsx`) с плавным раскрытием, быстрыми вопросами и режимом предпросмотра.
-- [ ] **2.6** Реализовать визуальный интерфейс админ-панели (`/admin` и `/admin/login`): вкладки «Контент сайта», «База знаний AI (Q&A)», «Сообщения и заявки» (с кнопками редактирования и удаления), «Telegram и AI».
-- [ ] **2.7** Провести ревью по правилам `unslop` и `frontend-design`, прогнать `tsc --noEmit`, `npm run lint`, `npm run build`, сделать коммит Этапа 2 и пуш в GitHub.
+### [x] Этап 2: Визуальная часть (Анимированный сайт, AI-виджет UI, Админ-панель UI)
+- [x] **2.1** Сгенерировать 4 фирменные фотографии студии и мастеров в `public/images/` (`hero-atelier.png`, `barber-timur.png`, `barber-azamat.png`, `barber-farrukh.png`).
+- [x] **2.2** Настроить глобальные стили (`globals.css`), токены палитры (Honed Limestone `#F2F3EE` + Forest Obsidian `#141816` + Tashkent Jade `#17594A`) и шрифты (`Unbounded` + `Manrope` с кириллицей) в `layout.tsx`.
+- [x] **2.3** Реализовать типизацию (`src/types/cms.ts`), форматтеры Узбекских сумов (`150 000 сум`) и телефонов (`+998 XX XXX-XX-XX`) в `src/lib/format.ts`, а также реалистичные ташкентские данные в `src/lib/default-data.ts`.
+- [x] **2.4** Сверстать и анимировать (`Motion` + `GSAP`) публичный сайт студии: `Header`, `HeroSection`, `PhilosophyStrip`, `ServicesLedger` (с фильтрами `layoutId`), `BarbersShowcase`, `BookingFeedbackSection` (с маской `+998`), `Footer`.
+- [x] **2.5** Реализовать зафиксированный снизу справа виджет AI-ассистента (`AiAssistantWidget.tsx`) с плавным раскрытием, быстрыми вопросами и режимом предпросмотра.
+- [x] **2.6** Реализовать визуальный интерфейс админ-панели (`/admin` и `/admin/login`): вкладки «Контент сайта», «База знаний AI (Q&A)», «Сообщения и заявки» (с кнопками редактирования и удаления), «Telegram и AI».
+- [x] **2.7** Провести ревью по правилам `unslop` и `frontend-design`, прогнать `tsc --noEmit`, `npm run lint`, `npm run build`, сделать коммит Этапа 2 и пуш в GitHub.
 
 ---
 

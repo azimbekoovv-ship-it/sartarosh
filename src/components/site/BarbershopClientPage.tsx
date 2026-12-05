@@ -1,0 +1,76 @@
+"use client";
+
+import React, { useState } from "react";
+import { Header } from "@/components/site/Header";
+import { HeroSection } from "@/components/site/HeroSection";
+import { PhilosophyStrip } from "@/components/site/PhilosophyStrip";
+import { ServicesLedger } from "@/components/site/ServicesLedger";
+import { BarbersShowcase } from "@/components/site/BarbersShowcase";
+import { BookingFeedbackSection } from "@/components/site/BookingFeedbackSection";
+import { Footer } from "@/components/site/Footer";
+import { AiAssistantWidget } from "@/components/assistant/AiAssistantWidget";
+import type { BarberItem, ServiceItem, SiteBundle } from "@/types/cms";
+
+interface BarbershopClientPageProps {
+  initialData: SiteBundle;
+}
+
+export function BarbershopClientPage({ initialData }: BarbershopClientPageProps) {
+  const [selectedService, setSelectedService] = useState(
+    initialData.services[0]?.title ?? ""
+  );
+  const [selectedBarber, setSelectedBarber] = useState(
+    initialData.barbers[0]?.name ?? ""
+  );
+
+  function scrollToBooking() {
+    const el = document.getElementById("booking");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function handleSelectService(service: ServiceItem) {
+    setSelectedService(service.title);
+    scrollToBooking();
+  }
+
+  function handleSelectBarber(barber: BarberItem) {
+    setSelectedBarber(barber.name);
+    scrollToBooking();
+  }
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <Header
+        brandName={initialData.settings.brandName}
+        phone={initialData.settings.phone}
+      />
+
+      <main>
+        <HeroSection settings={initialData.settings} />
+        <PhilosophyStrip standards={initialData.settings.standards} />
+        <ServicesLedger
+          services={initialData.services}
+          onSelectService={handleSelectService}
+        />
+        <BarbersShowcase
+          barbers={initialData.barbers}
+          onSelectBarber={handleSelectBarber}
+        />
+        <BookingFeedbackSection
+          settings={initialData.settings}
+          services={initialData.services}
+          barbers={initialData.barbers}
+          selectedService={selectedService}
+          selectedBarber={selectedBarber}
+          onServiceChange={setSelectedService}
+          onBarberChange={setSelectedBarber}
+        />
+      </main>
+
+      <Footer settings={initialData.settings} />
+      <AiAssistantWidget qaEntries={initialData.qaEntries} />
+    </div>
+  );
+}
