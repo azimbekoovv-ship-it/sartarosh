@@ -34,13 +34,19 @@ export function getDb(): AppDb {
 
   if (mode === "pglite") {
     const rawDir = process.env.PGLITE_DATA_DIR?.trim() || ".local-pgdata";
-    const resolvedDir = path.isAbsolute(rawDir)
-      ? rawDir
-      : path.join(/*turbopackIgnore: true*/ process.cwd(), rawDir);
-    fs.mkdirSync(resolvedDir, { recursive: true });
-    const client =
-      globalState.__sartaroshPglite ?? new PGlite(resolvedDir);
-    globalState.__sartaroshPglite = client;
+    let client = globalState.__sartaroshPglite;
+    if (!client) {
+      if (rawDir === "memory") {
+        client = new PGlite();
+      } else {
+        const resolvedDir = path.isAbsolute(rawDir)
+          ? rawDir
+          : path.join(/*turbopackIgnore: true*/ process.cwd(), rawDir);
+        fs.mkdirSync(resolvedDir, { recursive: true });
+        client = new PGlite(resolvedDir);
+      }
+      globalState.__sartaroshPglite = client;
+    }
     const db = drizzlePglite(client, { schema }) as unknown as AppDb;
     globalState.__sartaroshDb = db;
     return db;

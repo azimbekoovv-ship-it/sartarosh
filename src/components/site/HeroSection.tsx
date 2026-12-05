@@ -142,14 +142,14 @@ export function HeroSection({ settings }: HeroSectionProps) {
             </div>
             <figcaption className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 text-xs text-[var(--ink-muted)]">
               <span>Студия на Тараса Шевченко, {settings.city}</span>
-              <div className="flex items-center gap-3">
+              <div className="flex shrink-0 items-center gap-3">
                 <button
                   type="button"
                   onClick={toggleVideoPlayback}
                   aria-label={
                     isPlaying ? "Поставить видео на паузу" : "Запустить видео"
                   }
-                  className="inline-flex items-center gap-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-raised)]"
+                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-raised)]"
                 >
                   {isPlaying ? (
                     <>
@@ -163,7 +163,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                     </>
                   )}
                 </button>
-                <span className="tabular-nums">Оплата в сумах</span>
+                <span className="hidden tabular-nums sm:inline">Оплата в сумах</span>
               </div>
             </figcaption>
           </figure>
