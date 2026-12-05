@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f2f3ee;
-  --surface: #fafbf8;
-  --surface-raised: #e7eae2;
-  --ink: #141816;
-  --ink-muted: #4a524d;
-  --accent: #17594a;
-  --accent-hover: #114539;
-  --accent-fg: #fafbf8;
-  --brass: #b5945b;
-  --border: rgba(20, 24, 22, 0.11);
-  --border-strong: rgba(20, 24, 22, 0.22);
-  color-scheme: light;
+  --bg: #0b1220;
+  --surface: #111b2e;
+  --surface-raised: #192742;
+  --ink: #f1f5f9;
+  --ink-muted: #9aa8c2;
+  --accent: #c81e2b;
+  --accent-hover: #e02433;
+  --accent-fg: #ffffff;
+  --accent-text: #ff5c67;
+  --brass: #e03542;
+  --border: rgba(241, 245, 249, 0.11);
+  --border-strong: rgba(241, 245, 249, 0.22);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -23,6 +24,7 @@
   --color-ink-muted: var(--ink-muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
   --color-brass: var(--brass);
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -54,7 +56,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 

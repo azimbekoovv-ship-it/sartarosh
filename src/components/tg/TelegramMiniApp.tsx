@@ -422,13 +422,13 @@ export function TelegramMiniApp({ initialData }: TelegramMiniAppProps) {
             </div>
 
             {formError && (
-              <p className="text-xs font-medium text-red-700" role="alert">
+              <p className="text-xs font-medium text-red-300" role="alert">
                 {formError}
               </p>
             )}
 
             {submittedOk && (
-              <div className="flex items-center gap-2 rounded-sm border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-2.5 text-xs font-semibold text-[var(--accent)]">
+              <div className="flex items-center gap-2 rounded-sm border border-emerald-400/30 bg-emerald-500/15 px-3 py-2.5 text-xs font-semibold text-emerald-200">
                 <Check className="h-4 w-4 shrink-0" />
                 Заявка сохранена в админке и передана в Telegram-бот.
               </div>

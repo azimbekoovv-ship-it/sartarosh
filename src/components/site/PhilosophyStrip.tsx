@@ -47,14 +47,14 @@ export function PhilosophyStrip({ standards }: PhilosophyStripProps) {
   return (
     <section
       ref={sectionRef}
-      className="border-y border-white/10 bg-[#141816] text-[#FAFBF8]"
+      className="border-y border-white/10 bg-[#070d18] text-[#f1f5f9]"
     >
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="font-display text-xl font-medium tracking-tight sm:text-2xl">
             Стандарты работы студии
           </h2>
-          <p className="text-sm text-[#A9B2AC]">
+          <p className="text-sm text-[#9aa8c2]">
             Три правила каждого визита без компромиссов
           </p>
         </div>
@@ -62,17 +62,17 @@ export function PhilosophyStrip({ standards }: PhilosophyStripProps) {
         <div className="relative mb-10 h-px w-full bg-white/15">
           <div
             ref={razorLineRef}
-            className="h-px w-full origin-left bg-[#B5945B]"
+            className="h-px w-full origin-left bg-[var(--accent)]"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
           {standards.map((item) => (
             <div key={item.title} className="space-y-2.5">
-              <h3 className="text-base font-semibold text-[#FAFBF8]">
+              <h3 className="text-base font-semibold text-[#f1f5f9]">
                 {item.title}
               </h3>
-              <p className="max-w-sm text-sm leading-relaxed text-[#B5BDB8]">
+              <p className="max-w-sm text-sm leading-relaxed text-[#9aa8c2]">
                 {item.description}
               </p>
             </div>

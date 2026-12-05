@@ -61,7 +61,7 @@ export function BarbersShowcase({
                   </span>
                 </div>
 
-                <p className="mt-0.5 text-sm font-medium text-[var(--accent)]">
+                <p className="mt-0.5 text-sm font-medium text-[var(--accent-text)]">
                   {barber.role}
                 </p>
 

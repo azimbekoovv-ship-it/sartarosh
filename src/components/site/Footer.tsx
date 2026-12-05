@@ -12,7 +12,7 @@ export function Footer({ settings }: FooterProps) {
     <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-3">
-          <BrandMark className="h-5 w-5 text-[var(--accent)]" />
+          <BrandMark className="h-5 w-5 text-[var(--accent-text)]" />
           <div>
             <p className="font-display text-sm font-semibold text-[var(--ink)]">
               {settings.brandName}

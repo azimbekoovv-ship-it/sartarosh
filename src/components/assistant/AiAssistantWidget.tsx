@@ -145,10 +145,10 @@ export function AiAssistantWidget({
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="mb-3 flex h-[520px] max-h-[78vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] shadow-xl sm:w-[390px]"
           >
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#141816] px-4 py-3.5 text-[#FAFBF8]">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#070d18] px-4 py-3.5 text-[#f1f5f9]">
               <div>
                 <h2 className="text-sm font-semibold">Консьерж SARTAROSH</h2>
-                <p className="text-xs text-[#A9B2AC]">
+                <p className="text-xs text-[#9aa8c2]">
                   Отвечает по базе студии и AI
                 </p>
               </div>
@@ -156,7 +156,7 @@ export function AiAssistantWidget({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Закрыть ассистента"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-[#A9B2AC] transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-[#9aa8c2] transition-colors hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -243,7 +243,7 @@ export function AiAssistantWidget({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="Открыть AI-консьержа"
-        className="inline-flex h-12 items-center gap-2.5 rounded-sm border border-white/15 bg-[#141816] px-4 text-sm font-semibold text-[#FAFBF8] shadow-lg transition-colors hover:bg-[#1E2421]"
+        className="inline-flex h-12 items-center gap-2.5 rounded-sm border border-white/20 bg-[#111b2e] px-4 text-sm font-semibold text-[#f1f5f9] shadow-lg transition-colors hover:bg-[#192742]"
       >
         <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[var(--accent)] text-white">
           <MessageCircle className="h-3.5 w-3.5" />

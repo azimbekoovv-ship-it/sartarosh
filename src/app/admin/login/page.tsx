@@ -108,7 +108,7 @@ export default function AdminLoginPage() {
           </div>
 
           {error && (
-            <p className="text-xs font-medium text-red-700" role="alert">
+            <p className="text-xs font-medium text-red-300" role="alert">
               {error}
             </p>
           )}

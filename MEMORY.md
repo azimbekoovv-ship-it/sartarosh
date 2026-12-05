@@ -4,6 +4,7 @@
 
 ## Ключевые параметры
 - **Папка проекта**: `d:\Doniyor\Sallary app\sartarosh`
+- **Палитра**: Deep Midnight Navy (`#0B1220` / `#111B2E`) + Barber Crimson Red (`#C81E2B` / `#FF5C67`)
 - **Локальные скиллы**: `.agents/skills/unslop`, `.agents/skills/frontend-design` и `.agents/skills/ffmpeg`
 - **Медиа Hero**: `public/videos/studio-reel.mp4` (`1280x720`, H.264 `yuv420p`, `+faststart`, 0 аудиопотоков, `4.90 МБ`) с постером `public/images/hero-atelier.png`
 - **Локаль**: Ташкент, Узбекистан; валюта — Узбекские сумы (`150 000 сум`), телефоны — `+998 XX XXX-XX-XX`.

@@ -465,7 +465,7 @@ export function AdminDashboard({
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <BrandMark className="h-5 w-5 text-[var(--accent)]" />
+            <BrandMark className="h-5 w-5 text-[var(--accent-text)]" />
             <div>
               <span className="font-display text-sm font-semibold text-[var(--ink)]">
                 SARTAROSH Admin
@@ -510,7 +510,7 @@ export function AdminDashboard({
           {notice && (
             <div
               role="status"
-              className="inline-flex items-center gap-2 rounded-sm border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3.5 py-2 text-xs font-semibold text-[var(--accent)]"
+              className="inline-flex items-center gap-2 rounded-sm border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-200"
             >
               <Check className="h-3.5 w-3.5" />
               {notice}
@@ -520,7 +520,7 @@ export function AdminDashboard({
           {errorMsg && (
             <div
               role="alert"
-              className="inline-flex items-center gap-2 rounded-sm border border-red-700/30 bg-red-700/10 px-3.5 py-2 text-xs font-semibold text-red-800"
+              className="inline-flex items-center gap-2 rounded-sm border border-red-400/35 bg-red-500/15 px-3.5 py-2 text-xs font-semibold text-red-200"
             >
               {errorMsg}
             </div>
@@ -840,7 +840,7 @@ export function AdminDashboard({
                               type="button"
                               aria-label={`Удалить ${service.title}`}
                               onClick={() => handleDeleteService(service.id)}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[var(--border)] text-red-700 hover:bg-red-700/10"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[var(--border)] text-red-300 hover:bg-red-500/15"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -973,7 +973,7 @@ export function AdminDashboard({
                       onClick={() => setQaFilter(item.id)}
                       className={`rounded-sm px-3 py-1.5 text-xs font-semibold ${
                         qaFilter === item.id
-                          ? "bg-[var(--ink)] text-white"
+                          ? "bg-[var(--accent)] text-white"
                           : "border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)]"
                       }`}
                     >
@@ -1051,8 +1051,8 @@ export function AdminDashboard({
                               <span
                                 className={`rounded-sm px-2 py-0.5 text-[11px] font-semibold ${
                                   entry.source === "admin"
-                                    ? "bg-[var(--accent)]/12 text-[var(--accent)]"
-                                    : "bg-amber-900/10 text-amber-900"
+                                    ? "bg-[var(--accent)]/20 text-[var(--accent-text)]"
+                                    : "bg-amber-400/15 text-amber-200"
                                 }`}
                               >
                                 {entry.source === "admin"
@@ -1103,7 +1103,7 @@ export function AdminDashboard({
                               type="button"
                               onClick={() => handleDeleteQa(entry.id)}
                               aria-label="Удалить вопрос"
-                              className="inline-flex h-8 items-center gap-1 rounded-sm border border-[var(--border)] px-2.5 text-xs font-medium text-red-700 hover:bg-red-700/10"
+                              className="inline-flex h-8 items-center gap-1 rounded-sm border border-[var(--border)] px-2.5 text-xs font-medium text-red-300 hover:bg-red-500/15"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                               Удалить
@@ -1141,7 +1141,7 @@ export function AdminDashboard({
                       onClick={() => setMsgFilter(st)}
                       className={`rounded-sm px-3 py-1.5 text-xs font-semibold ${
                         msgFilter === st
-                          ? "bg-[var(--ink)] text-white"
+                          ? "bg-[var(--accent)] text-white"
                           : "border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)]"
                       }`}
                     >
@@ -1282,7 +1282,7 @@ export function AdminDashboard({
                               <span className="text-sm font-semibold text-[var(--ink)]">
                                 {msg.clientName}
                               </span>
-                              <span className="tabular-nums text-xs font-medium text-[var(--accent)]">
+                              <span className="tabular-nums text-xs font-medium text-[var(--accent-text)]">
                                 {msg.phone}
                               </span>
                               <span className="rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
@@ -1308,7 +1308,7 @@ export function AdminDashboard({
                             </p>
 
                             {msg.adminNote && (
-                              <p className="text-xs font-medium text-[var(--accent)]">
+                              <p className="text-xs font-medium text-[var(--accent-text)]">
                                 Заметка: {msg.adminNote}
                               </p>
                             )}
@@ -1347,7 +1347,7 @@ export function AdminDashboard({
                             <button
                               type="button"
                               onClick={() => handleDeleteMessage(msg.id)}
-                              className="inline-flex h-8 items-center gap-1 rounded-sm border border-[var(--border)] px-2.5 text-xs font-medium text-red-700 hover:bg-red-700/10"
+                              className="inline-flex h-8 items-center gap-1 rounded-sm border border-[var(--border)] px-2.5 text-xs font-medium text-red-300 hover:bg-red-500/15"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                               Удалить

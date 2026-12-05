@@ -121,7 +121,7 @@ export function BookingFeedbackSection({
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-[var(--ink-muted)]">Telegram-бот</dt>
-                <dd className="text-right font-medium text-[var(--accent)]">
+                <dd className="text-right font-medium text-[var(--accent-text)]">
                   {settings.telegramHandle}
                 </dd>
               </div>
@@ -159,7 +159,7 @@ export function BookingFeedbackSection({
                 href="/tg"
                 className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border-strong)] bg-[var(--bg)] px-3 text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-raised)]"
               >
-                <Send className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <Send className="h-3.5 w-3.5 text-[var(--accent-text)]" />
                 Открыть Mini App
               </Link>
             </div>
@@ -292,7 +292,7 @@ export function BookingFeedbackSection({
             {error && (
               <p
                 role="alert"
-                className="mt-4 rounded-sm border border-red-700/20 bg-red-700/10 px-3.5 py-2.5 text-xs font-medium text-red-800"
+                className="mt-4 rounded-sm border border-red-400/35 bg-red-500/15 px-3.5 py-2.5 text-xs font-medium text-red-200"
               >
                 {error}
               </p>
@@ -305,7 +305,7 @@ export function BookingFeedbackSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="mt-4 flex items-center gap-2.5 rounded-sm border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3.5 py-3 text-sm font-medium text-[var(--accent)]"
+                  className="mt-4 flex items-center gap-2.5 rounded-sm border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-3 text-sm font-medium text-emerald-200"
                 >
                   <Check className="h-4 w-4 shrink-0" />
                   <span>
