@@ -42,11 +42,11 @@
 
 ---
 
-### [ ] Этап 5: Telegram Mini App и интеграция Telegram-бота
-- [ ] **5.1** Реализовать серверную библиотеку Telegram (`src/lib/telegram.ts`): проверка `initData` по HMAC-SHA256 и отправка уведомлений о новых заявках/обратной связи в Telegram-бота.
-- [ ] **5.2** Связать `POST /api/messages` (обратная связь с сайта и из Mini App) с немедленной отправкой в Telegram-бота и записью статуса `telegram_sent`.
-- [ ] **5.3** Создать страницу Telegram Mini App (`/tg`) с поддержкой `telegram-web-app.js`, темой Telegram, прайсом в `сум`, записью и AI-ассистентом.
-- [ ] **5.4** Добавить Webhook бота (`/api/telegram/webhook`) и тестовую кнопку отправки в `/admin`, сделать коммит и пуш в GitHub.
+### [x] Этап 5: Telegram Mini App и интеграция Telegram-бота
+- [x] **5.1** Реализовать серверную библиотеку Telegram (`src/lib/telegram.ts`): проверка `initData` по HMAC-SHA256 и отправка уведомлений о новых заявках/обратной связи в Telegram-бота.
+- [x] **5.2** Связать `POST /api/messages` (обратная связь с сайта и из Mini App) с немедленной отправкой в Telegram-бота и записью статуса `telegram_sent`.
+- [x] **5.3** Создать страницу Telegram Mini App (`/tg`) с поддержкой `telegram-web-app.js`, темой Telegram, прайсом в `сум`, записью и AI-ассистентом.
+- [x] **5.4** Добавить Webhook бота (`/api/telegram/webhook`) и тестовую кнопку отправки в `/admin`, сделать коммит и пуш в GitHub.
 
 ---
 

@@ -13,9 +13,9 @@
 - **Этап 1 (Инициализация, скиллы, документация, GitHub)**: выполнен (коммит `76df98f`).
 - **Этап 2 (Визуальная часть: сайт, AI-виджет UI, админка UI + Hero видео)**: выполнен (коммиты `58a1e9f`, `5747e56`).
 - **Этап 3 (Neon PostgreSQL через CLI, Drizzle, Auth, CRUD API)**: выполнен (коммит `b9b2780`).
-- **Этап 4 (AI-ассистент: БД админки -> агент -> автозапись в Neon)**: выполнен (`qa-matcher.ts`, `ai.ts`, `/api/assistant/ask`).
-- **Этап 5 (Telegram Mini App и Bot интеграция)**: следующий шаг.
-- **Этап 6 (Playwright E2E, линтеры, сборка, релиз)**: ожидает.
+- **Этап 4 (AI-ассистент: БД админки -> агент -> автозапись в Neon)**: выполнен (коммит `aabf16d`).
+- **Этап 5 (Telegram Mini App и Bot интеграция)**: выполнен (`/tg`, `/api/telegram/auth`, `/api/telegram/webhook`, `/api/admin/telegram/test`).
+- **Этап 6 (Playwright E2E, линтеры, сборка, релиз)**: следующий шаг.
 
 ## Подключения и ссылки (заполняется по мере выполнения)
 - **GitHub Remote**: `https://github.com/azimbekoovv-ship-it/sartarosh.git` (аккаунт `azimbekoovv-ship-it`, изолировано от `Salary.git`)

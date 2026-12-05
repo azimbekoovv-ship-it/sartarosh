@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
@@ -87,6 +87,44 @@ export function AdminDashboard({
 
   const [aiProvider, setAiProvider] = useState<"gemini" | "groq">("gemini");
   const [telegramTestResult, setTelegramTestResult] = useState<string>("");
+  const [integrations, setIntegrations] = useState<{
+    geminiConfigured: boolean;
+    groqConfigured: boolean;
+    telegramBotConfigured: boolean;
+    telegramChatConfigured: boolean;
+    miniAppUrl: string;
+  } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/admin/integrations")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) {
+          setIntegrations(data);
+          if (data.aiProvider === "groq" || data.aiProvider === "gemini") {
+            setAiProvider(data.aiProvider);
+          }
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+
+  async function handleTestTelegram() {
+    setTelegramTestResult("Отправка тестового сообщения...");
+    try {
+      const res = await fetch("/api/admin/telegram/test", {
+        method: "POST",
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        message?: string;
+      };
+      setTelegramTestResult(
+        data.message || "Проверка завершена."
+      );
+    } catch {
+      setTelegramTestResult("Ошибка соединения с сервером.");
+    }
+  }
 
   function flashNotice(text: string) {
     setErrorMsg("");
@@ -1390,33 +1428,46 @@ export function AdminDashboard({
               </p>
 
               <dl className="mt-5 space-y-3 border-t border-[var(--border)] pt-4 text-sm">
-                <div className="flex justify-between">
-                  <dt className="text-[var(--ink-muted)]">Маршрут Mini App</dt>
-                  <dd className="font-mono text-xs font-semibold text-[var(--ink)]">
-                    /tg
-                  </dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-[var(--ink-muted)]">Webhook бота</dt>
-                  <dd className="font-mono text-xs font-semibold text-[var(--ink)]">
-                    /api/telegram/webhook
-                  </dd>
-                </div>
-              </dl>
+                  <div className="flex justify-between">
+                    <dt className="text-[var(--ink-muted)]">Статус Gemini / Groq</dt>
+                    <dd className="text-xs font-semibold text-[var(--ink)]">
+                      {integrations
+                        ? `${integrations.geminiConfigured ? "Gemini активен" : "Gemini ключ не задан"} / ${integrations.groqConfigured ? "Groq активен" : "Groq ключ не задан"}`
+                        : "Загрузка..."}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between">
+                    <dt className="text-[var(--ink-muted)]">Telegram-бот</dt>
+                    <dd className="text-xs font-semibold text-[var(--ink)]">
+                      {integrations?.telegramBotConfigured &&
+                      integrations?.telegramChatConfigured
+                        ? "Подключён"
+                        : "Ожидает токен / Chat ID"}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between">
+                    <dt className="text-[var(--ink-muted)]">Маршрут Mini App</dt>
+                    <dd className="font-mono text-xs font-semibold text-[var(--ink)]">
+                      {integrations?.miniAppUrl ?? "/tg"}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between">
+                    <dt className="text-[var(--ink-muted)]">Webhook бота</dt>
+                    <dd className="font-mono text-xs font-semibold text-[var(--ink)]">
+                      /api/telegram/webhook
+                    </dd>
+                  </div>
+                </dl>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setTelegramTestResult(
-                      "Тестовая отправка будет активирована на Этапе 5 после ввода TELEGRAM_BOT_TOKEN."
-                    )
-                  }
-                  className="inline-flex h-10 items-center gap-2 rounded-sm bg-[var(--accent)] px-4 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                  Проверить отправку в бота
-                </button>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleTestTelegram}
+                    className="inline-flex h-10 items-center gap-2 rounded-sm bg-[var(--accent)] px-4 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    Проверить отправку в бота
+                  </button>
                 <Link
                   href="/tg"
                   className="inline-flex h-10 items-center rounded-sm border border-[var(--border-strong)] px-4 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--bg)]"
