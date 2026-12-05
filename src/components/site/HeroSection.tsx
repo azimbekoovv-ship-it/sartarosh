@@ -24,21 +24,20 @@ export function HeroSection({ settings }: HeroSectionProps) {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from("[data-hero-stagger]", {
-        y: 18,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        clearProps: "transform,opacity",
-      }).from(
-        "[data-hero-visual]",
+      tl.fromTo(
+        "[data-hero-bg]",
+        { scale: 1.04 },
+        { scale: 1, duration: 1.1, clearProps: "transform" }
+      ).from(
+        "[data-hero-stagger]",
         {
-          clipPath: "inset(0 0 12% 0)",
-          opacity: 0.85,
-          duration: 0.8,
-          clearProps: "clipPath,opacity",
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          clearProps: "transform,opacity",
         },
-        "-=0.45"
+        0.05
       );
     }, containerRef);
 
@@ -58,115 +57,118 @@ export function HeroSection({ settings }: HeroSectionProps) {
   return (
     <section
       ref={containerRef}
-      className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:pt-20"
+      className="relative isolate flex min-h-[min(86vh,760px)] flex-col justify-between overflow-hidden bg-[#141816] text-[#FAFBF8]"
     >
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="flex flex-col items-start lg:col-span-6">
+      {/* Фоновое видео на всю секцию */}
+      <video
+        ref={videoRef}
+        data-hero-bg
+        src="/videos/studio-reel.mp4"
+        poster="/images/hero-atelier.png"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        aria-label="Фоновое видео мужской парикмахерской SARTAROSH"
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+
+      {/* Затемняющий скраб для читаемости типографики */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#141816]/90 via-[#141816]/68 to-[#141816]/35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#141816]/90 via-transparent to-[#141816]/30"
+      />
+
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-10 pt-16 sm:px-6 sm:pb-12 sm:pt-24 lg:pt-28">
+        <div className="max-w-2xl">
           <h1
             data-hero-stagger
-            className="font-display text-3xl font-semibold leading-[1.12] tracking-tight text-[var(--ink)] sm:text-4xl lg:text-[2.75rem]"
+            className="font-display text-3xl font-semibold leading-[1.08] tracking-tight text-[#FAFBF8] sm:text-5xl lg:text-[3.25rem]"
           >
             {settings.heroTitle}
           </h1>
 
           <p
             data-hero-stagger
-            className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg"
+            className="mt-5 max-w-xl text-base leading-relaxed text-[#E3E7E2] sm:text-lg"
           >
             {settings.heroSubtitle}
           </p>
 
-          <div data-hero-stagger className="mt-8 flex flex-wrap items-center gap-3">
+          <div
+            data-hero-stagger
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href="#booking"
-              className="inline-flex h-12 items-center justify-center rounded-sm bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+              className="inline-flex h-12 items-center justify-center rounded-sm bg-[var(--accent)] px-6 text-sm font-semibold text-[#FAFBF8] transition-colors hover:bg-[var(--accent-hover)]"
             >
               {settings.heroPrimaryCta}
             </a>
             <a
               href="#services"
-              className="inline-flex h-12 items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface-raised)]"
+              className="inline-flex h-12 items-center justify-center rounded-sm border border-white/25 bg-[#141816]/55 px-5 text-sm font-semibold text-[#FAFBF8] backdrop-blur-xs transition-colors hover:bg-white/10"
             >
               {settings.heroSecondaryCta}
             </a>
           </div>
+        </div>
 
-          <div
-            data-hero-stagger
-            className="mt-10 grid w-full grid-cols-1 gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-3"
-          >
+        <div
+          data-hero-stagger
+          className="mt-12 flex flex-col gap-5 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-              <div className="text-sm leading-snug text-[var(--ink)]">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B5945B]" />
+              <span className="text-sm leading-snug text-[#FAFBF8]">
                 {settings.address}
-              </div>
+              </span>
             </div>
             <div className="flex items-start gap-2.5">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#B5945B]" />
               <a
                 href={`tel:${settings.phone.replace(/[^\d+]/g, "")}`}
-                className="tabular-nums text-sm font-medium leading-snug text-[var(--ink)] hover:text-[var(--accent)]"
+                className="tabular-nums text-sm font-medium leading-snug text-[#FAFBF8] hover:text-[#B5945B]"
               >
                 {settings.phone}
               </a>
             </div>
             <div className="flex items-start gap-2.5">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-              <div className="tabular-nums text-sm leading-snug text-[var(--ink-muted)]">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#B5945B]" />
+              <span className="tabular-nums text-sm leading-snug text-[#D6DDD7]">
                 {settings.workingHours}
-              </div>
+              </span>
             </div>
           </div>
-        </div>
 
-        <div className="lg:col-span-6">
-          <figure
-            data-hero-visual
-            className="overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface)] p-2"
+          <button
+            type="button"
+            onClick={toggleVideoPlayback}
+            aria-label={
+              isPlaying ? "Поставить фон на паузу" : "Запустить фоновое видео"
+            }
+            className="inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-1.5 self-start rounded-sm border border-white/20 bg-[#141816]/60 px-3 text-xs font-medium text-[#FAFBF8] backdrop-blur-xs transition-colors hover:bg-white/10 sm:self-auto"
           >
-            <div className="relative aspect-video w-full overflow-hidden rounded-[2px] bg-[#141816]">
-              <video
-                ref={videoRef}
-                src="/videos/studio-reel.mp4"
-                poster="/images/hero-atelier.png"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                aria-label="Видеоролик атмосферы мужской парикмахерской SARTAROSH"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <figcaption className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 text-xs text-[var(--ink-muted)]">
-              <span>Студия на Тараса Шевченко, {settings.city}</span>
-              <div className="flex shrink-0 items-center gap-3">
-                <button
-                  type="button"
-                  onClick={toggleVideoPlayback}
-                  aria-label={
-                    isPlaying ? "Поставить видео на паузу" : "Запустить видео"
-                  }
-                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-raised)]"
-                >
-                  {isPlaying ? (
-                    <>
-                      <Pause className="h-3 w-3" />
-                      <span>Пауза</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="h-3 w-3" />
-                      <span>Смотреть</span>
-                    </>
-                  )}
-                </button>
-                <span className="hidden tabular-nums sm:inline">Оплата в сумах</span>
-              </div>
-            </figcaption>
-          </figure>
+            {isPlaying ? (
+              <>
+                <Pause className="h-3.5 w-3.5" />
+                <span>Пауза</span>
+              </>
+            ) : (
+              <>
+                <Play className="h-3.5 w-3.5" />
+                <span>Смотреть</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
     </section>
