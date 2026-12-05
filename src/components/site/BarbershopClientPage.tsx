@@ -9,7 +9,12 @@ import { BarbersShowcase } from "@/components/site/BarbersShowcase";
 import { BookingFeedbackSection } from "@/components/site/BookingFeedbackSection";
 import { Footer } from "@/components/site/Footer";
 import { AiAssistantWidget } from "@/components/assistant/AiAssistantWidget";
-import type { BarberItem, ServiceItem, SiteBundle } from "@/types/cms";
+import type {
+  AssistantReply,
+  BarberItem,
+  ServiceItem,
+  SiteBundle,
+} from "@/types/cms";
 
 interface BarbershopClientPageProps {
   initialData: SiteBundle;
@@ -59,6 +64,18 @@ export function BarbershopClientPage({ initialData }: BarbershopClientPageProps)
     }
   }
 
+  async function handleAskAssistant(question: string): Promise<AssistantReply> {
+    const res = await fetch("/api/assistant/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    if (!res.ok) {
+      throw new Error("Assistant failed");
+    }
+    return (await res.json()) as AssistantReply;
+  }
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <Header
@@ -90,7 +107,10 @@ export function BarbershopClientPage({ initialData }: BarbershopClientPageProps)
       </main>
 
       <Footer settings={initialData.settings} />
-      <AiAssistantWidget qaEntries={initialData.qaEntries} />
+      <AiAssistantWidget
+        qaEntries={initialData.qaEntries}
+        onAskServer={handleAskAssistant}
+      />
     </div>
   );
 }

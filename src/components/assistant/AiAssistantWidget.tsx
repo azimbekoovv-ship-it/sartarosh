@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { MessageCircle, Send, X } from "lucide-react";
-import { normalizeQuestion } from "@/lib/format";
+import { findBestQaMatch } from "@/lib/qa-matcher";
 import type { AssistantReply, QaEntry } from "@/types/cms";
 
 interface ChatMessage {
@@ -24,37 +24,6 @@ const STARTER_PROMPTS = [
   "Комплекс стрижка и борода",
   "Какие способы оплаты?",
 ];
-
-function matchLocalQa(question: string, qaEntries: QaEntry[]): QaEntry | null {
-  const norm = normalizeQuestion(question);
-  if (!norm) return null;
-  const queryTokens = norm.split(" ").filter((t) => t.length >= 3);
-
-  let best: { entry: QaEntry; score: number } | null = null;
-
-  for (const entry of qaEntries) {
-    if (!entry.isActive) continue;
-    const entryNorm = entry.normalizedQuestion || normalizeQuestion(entry.question);
-    const haystack = `${entryNorm} ${entry.keywords.toLowerCase()}`;
-
-    if (entryNorm === norm || entryNorm.includes(norm) || norm.includes(entryNorm)) {
-      return entry;
-    }
-
-    let score = 0;
-    for (const token of queryTokens) {
-      if (haystack.includes(token)) {
-        score += 1;
-      }
-    }
-
-    if (score >= 2 && (!best || score > best.score)) {
-      best = { entry, score };
-    }
-  }
-
-  return best?.entry ?? null;
-}
 
 export function AiAssistantWidget({
   qaEntries,
@@ -125,7 +94,7 @@ export function AiAssistantWidget({
           },
         ]);
       } else {
-        const matched = matchLocalQa(trimmed, qaEntries);
+        const matched = findBestQaMatch(trimmed, qaEntries);
         if (matched) {
           setMessages((prev) => [
             ...prev,
